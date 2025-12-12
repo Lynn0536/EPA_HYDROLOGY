@@ -41,11 +41,31 @@ Data <- DLSP_WaterChemistry_RAW
 
 Data2 <- Data |>
   select(-c("Bromide", "Fluoride", "Phosphate", "Lithium","Ammonium")) |>
-  rename(TotalCarbon = "Total_Carbon") |>
+  rename(TotalCarbon = "Total_Carbon") |> #rename(NewName = "Old_Name")
   rename(TotalNitrogen = "Total_Nitrogen") |>
   rename(SpecCond = "Specific_Conductivity")
 
+######### Explore Data #########################################################
 
+#This is not a complete dataset and has quite a few missing cells. There is also a 
+#strong imbalance in the 'well' vs 'creek' samples 
+#I need to see exactly how many data points are missing from each Site / Treatment / Etc. 
+
+# Samples per Site 
+TC <- Data2 |>
+  drop_na(TotalCarbon) |>
+  group_by(Position, Treatment2) |>
+  summarise(n = n())
+
+TN <- Data2 |>
+  drop_na(TotalNitrogen) |>
+  group_by(Position, Treatment2) |>
+  summarise(n = n())
+  
+pH <- Data2 |>
+  drop_na(pH) |>
+  group_by(Position, Treatment2) |>
+  summarise(n = n())
 
 
 
